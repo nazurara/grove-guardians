@@ -77,54 +77,74 @@ kbd{font:800 13px Nunito,sans-serif;background:var(--cream);color:#3a1d06;border
 <style>
 .stage{position:relative;flex:1;min-height:0;background:#7cc35a;overflow:clip}
 #cv{display:block;width:100%;height:100%;touch-action:manipulation}
-.hud{position:absolute;left:0;right:0;top:0;display:flex;gap:5px;align-items:center;padding:10px;transition:transform .35s,opacity .35s}
+.hud{position:absolute;left:0;right:0;top:0;display:grid;gap:6px;padding:10px 10px 0;transition:transform .35s,opacity .35s}
+.hrow{display:flex;gap:6px;align-items:center}
+.hrow .sp{flex:1}
+.hrow .ib{width:40px;height:40px}
 .app:not(.main) .hud,.app:not(.main) .cuaca{transform:translateY(-140%);opacity:0;pointer-events:none}
-.fence{flex:1;display:flex;flex-direction:column;gap:3px;background:rgba(36,18,6,.72);border:2px solid rgba(255,220,140,.35);border-radius:14px;padding:4px 10px 6px;font-size:11.5px;font-weight:800}
+.fence{display:flex;align-items:center;gap:6px;background:rgba(36,18,6,.72);border:2px solid rgba(255,220,140,.35);border-radius:999px;padding:3px 10px 3px 6px}
+.fence svg{flex:none}
+.fence .bar{position:relative;flex:1;height:16px;border-radius:999px}
+.fence .bar i{border-radius:999px}
+.fence em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11.5px;color:#fff;text-shadow:0 1px 0 #3a1d06,0 0 3px #3a1d06}
 .bar{height:8px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:linear-gradient(#ffe08a,#d0912c);border-radius:9px;transition:width .2s}
-.cuaca{position:absolute;top:64px;left:50%;translate:-50% 0;max-width:calc(100% - 20px);display:flex;gap:6px;align-items:center;overflow:hidden;text-overflow:ellipsis;background:rgba(36,18,6,.72);border:2px solid rgba(255,220,140,.35);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;white-space:nowrap;transition:transform .35s,opacity .35s}
+.cuaca{position:absolute;top:98px;left:50%;translate:-50% 0;max-width:calc(100% - 20px);display:flex;gap:6px;align-items:center;overflow:hidden;text-overflow:ellipsis;background:rgba(36,18,6,.72);border:2px solid rgba(255,220,140,.35);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;white-space:nowrap;transition:transform .35s,opacity .35s}
 .cuaca b{color:var(--gold)}
 </style>
 <main class="app" id="app">
   <div class="stage" id="stage">
     <canvas id="cv" aria-label="Arena pertarungan. Ketuk musuh untuk menyerang."></canvas>
     <div class="hud">
-      <span class="chip">Gel. <b id="hWave">1</b></span>
-      <span class="chip"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#f6c545" stroke="#7a4a10" stroke-width="2"/></svg><b id="hGold">0</b></span>
-      <span class="chip" id="hGemC" hidden><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 6 8 15 1 6z" fill="#ff6b8a" stroke="#6a1022" stroke-width="1.6" stroke-linejoin="round"/></svg><b class="gem" id="hGem">+0</b></span>
-      <span class="fence"><span>Pagar <span id="hFenceT">150/150</span></span><span class="bar"><i id="hFence"></i></span></span>
-      <button class="ib" id="bPause" aria-label="Jeda" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="#fff4d6"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="#fff4d6"/></svg></button>
+      <div class="hrow">
+        <span class="chip">Gel. <b id="hWave">1</b></span>
+        <span class="chip"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#f6c545" stroke="#7a4a10" stroke-width="2"/></svg><b id="hGold">0</b></span>
+        <span class="chip" id="hGemC" hidden><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 6 8 15 1 6z" fill="#ff6b8a" stroke="#6a1022" stroke-width="1.6" stroke-linejoin="round"/></svg><b class="gem" id="hGem">+0</b></span>
+        <span class="sp"></span>
+        <button class="ib" id="bPause" aria-label="Jeda" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="#fff4d6"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="#fff4d6"/></svg></button>
+      </div>
+      <div class="fence" aria-label="Ketahanan pagar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="#d9a05b" stroke="#3a1d06" stroke-width="1.6"><path d="M4 8l2-3 2 3v13H4z"/><path d="M11 8l2-3 2 3v13h-4z"/><path d="M18 8l2-3 2 3v13h-4z"/><path d="M2 11h20v3H2zM2 16h20v3H2z"/></g></svg><span class="bar"><i id="hFence"></i><em id="hFenceT">150/150</em></span></div>
     </div>
     <div class="cuaca" id="cuaca" hidden><b id="cuN"></b><span id="cuK"></span></div>
 
     <style>
-    .menu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:12px 18px 132px;text-align:center;transition:opacity .4s,transform .4s}
+    .menu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:12px 18px calc(22px + env(safe-area-inset-bottom));text-align:center;transition:opacity .4s,transform .4s}
     .app.main .menu{opacity:0;transform:scale(1.06);pointer-events:none}
     .mtop{align-self:stretch;display:flex;justify-content:space-between;gap:8px;min-height:32px}
-    .mtengah{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
-    .logo{display:flex;flex-direction:column;align-items:center;animation:bob 3.2s ease-in-out infinite}
+    .mtengah{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+    .logo{margin-top:6px;display:flex;flex-direction:column;align-items:center;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(255,220,140,.45))}
     @keyframes bob{50%{transform:translateY(-5px)}}
-    .logo h1{font-size:clamp(48px,15vw,66px);line-height:.9;color:var(--gold);-webkit-text-stroke:3px #3a1d06;paint-order:stroke fill;text-shadow:0 6px 0 #3a1d06,0 0 30px rgba(255,230,140,.7)}
-    .logo h1 span{display:block;font-size:.74em;color:#bdf27a}
-    .logo p{margin:12px 0 0;background:var(--wood);border:3px solid #3a1d06;border-radius:999px;padding:3px 16px;font-weight:800;font-size:13.5px;box-shadow:0 4px 0 #3a1d06}
-    .mbtn{display:grid;gap:10px;width:min(100%,290px)}
+    .logo h1{font-size:clamp(42px,min(14vw,7.5vh),64px);line-height:.88;color:var(--gold);-webkit-text-stroke:3.5px #3a1d06;paint-order:stroke fill;text-shadow:0 6px 0 #3a1d06}
+    .logo h1 span{display:block;font-size:.72em;color:#c6f58a}
+    .logo p{position:relative;margin:12px 0 0;background:linear-gradient(#a8693a,#7a4a25);color:#fff4d6;border:3px solid #3a1d06;border-radius:10px;padding:3px 14px;font-weight:800;font-size:clamp(11px,3.5vw,13.5px);white-space:nowrap;box-shadow:0 4px 0 #3a1d06}
+    .mbtn{display:grid;gap:10px;width:min(100%,310px)}
     .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
-    #bMain{min-height:64px;font-size:22px}
+    .big{overflow:hidden}
+    .big::before{content:"";position:absolute;left:4px;right:4px;top:3px;height:46%;border-radius:14px 14px 30px 30px/14px 14px 12px 12px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.06));pointer-events:none}
+    #bMain{min-height:72px;font-size:25px;display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.02em;border-radius:22px;box-shadow:0 7px 0 #3a1d06,0 12px 24px rgba(0,0,0,.35)}
+    #bMain svg{width:26px;height:26px;flex:none}
+    #bMain .tx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+    #bMain small{font-size:13px;font-weight:800;color:#7a4a10;letter-spacing:0}
+    #bMain::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:kilau 3.4s ease-in-out infinite}
+    @keyframes kilau{0%{left:-60%}40%,100%{left:130%}}
+    .sub{min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;border-radius:18px;padding:0 10px}
+    .sub .ik{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.22);border:2px solid rgba(58,29,6,.6)}
+    .sub .ik svg{width:20px;height:20px}
     .baru{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
     @keyframes pop{from{transform:scale(.3);opacity:0}}
     </style>
     <section class="menu" id="menu" aria-label="Menu utama">
       <div class="mtop">
-        <span class="chip" id="cBest">Rekor <b id="mBest">1</b></span>
+        <span class="chip" id="cBest"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v3a6 6 0 0 1-12 0zM9 14h6l1 6H8z" fill="#f6c545" stroke="#3a1d06" stroke-width="2" stroke-linejoin="round"/></svg>Rekor <b id="mBest">1</b></span>
         <span class="chip" id="cGold"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#f6c545" stroke="#7a4a10" stroke-width="2"/></svg><b id="mGold">0</b></span>
       </div>
+      <div class="logo"><h1>Grove<span>Guardians</span></h1><p>Jaga Pohon Induk dari Kabut Busuk</p></div>
       <div class="mtengah">
-        <div class="logo"><h1>Grove<span>Guardians</span></h1><p>Jaga Pohon Induk dari Kabut Busuk</p></div>
         <div class="mbtn">
-          <button class="big" id="bMain">Main</button>
+          <button class="big" id="bMain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#3a1d06"/></svg><span class="tx"><span id="bMainT">Main</span><small id="bMainS" hidden></small></span></button>
           <div class="row2">
-            <button class="big alt" data-open="sUp" id="mHero">Pahlawan<span class="dot"></span></button>
-            <button class="big ruby" data-open="sGacha" id="mGacha">Panggil<span class="dot"></span></button>
+            <button class="big alt sub" data-open="sUp" id="mHero"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v7c0 5-3.5 8-7 9-3.5-1-7-4-7-9z" fill="#cfd5dd" stroke="#3a1d06" stroke-width="2" stroke-linejoin="round"/><path d="M12 7v9M8.5 11h7" stroke="#3a1d06" stroke-width="2" stroke-linecap="round"/></svg></span>Pahlawan<span class="dot"></span></button>
+            <button class="big ruby sub" data-open="sGacha" id="mGacha"><span class="ik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 6 8 15 1 6z" fill="#ffd0da" stroke="#6a1022" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Panggil<span class="dot"></span></button>
           </div>
         </div>
       </div>
@@ -176,6 +196,9 @@ kbd{font:800 13px Nunito,sans-serif;background:var(--cream);color:#3a1d06;border
   .sk svg{width:26px;height:26px}
   .sk .cd{position:absolute;inset:0;background:conic-gradient(rgba(0,0,0,.6) var(--p,0%),transparent 0);pointer-events:none}
   .sk .t{position:relative}
+  .sk .cdn{position:absolute;inset:0;display:grid;place-items:center;font-family:'Lilita One',sans-serif;font-size:26px;color:#fff;text-shadow:0 2px 0 #3a1d06;pointer-events:none;z-index:1}
+  .sk .cdn:empty{display:none}
+  .sk:disabled .t{opacity:.45}
   .sk kbd{position:absolute;top:4px;right:5px;font-size:10px;padding:0 5px;min-width:0;box-shadow:none;opacity:.8;display:none}
   @media(hover:hover){.sk kbd{display:block}}
   .tg{position:relative;min-height:44px;padding:0 10px;border-radius:14px;border:2px solid #a8743f;background:rgba(0,0,0,.2);font-weight:800;font-size:13.5px;transition:transform .12s}
@@ -185,9 +208,9 @@ kbd{font:800 13px Nunito,sans-serif;background:var(--cream);color:#3a1d06;border
   </style>
   <div class="dock" id="dock">
     <div class="skills">
-      <button class="sk" id="sk-petir" hidden><span class="cd"></span><kbd>1</kbd><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#ffe14a" stroke="#6b4a00" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="t">Petir</span></button>
-      <button class="sk" id="sk-hujan" hidden><span class="cd"></span><kbd>2</kbd><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#fff4d6" stroke-width="2" stroke-linecap="round"><path d="M6 3v12M12 5v14M18 3v12"/></g><g fill="#fff4d6"><path d="M3.5 13 6 18l2.5-5z"/><path d="M9.5 17 12 22l2.5-5z"/><path d="M15.5 13 18 18l2.5-5z"/></g></svg><span class="t">Hujan panah</span></button>
-      <button class="sk" id="sk-pagar" hidden><span class="cd"></span><kbd>3</kbd><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><g fill="#d9a05b" stroke="#5a3418" stroke-width="1.5"><path d="M4 7l2-3 2 3v14H4z"/><path d="M10 7l2-3 2 3v14h-4z"/><path d="M16 7l2-3 2 3v14h-4z"/><path d="M2 10h20v3H2zM2 16h20v3H2z"/></g></svg><span class="t">Perbaiki pagar</span></button>
+      <button class="sk" id="sk-petir" hidden><span class="cd"></span><span class="cdn"></span><kbd>1</kbd><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#ffe14a" stroke="#6b4a00" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="t">Petir</span></button>
+      <button class="sk" id="sk-hujan" hidden><span class="cd"></span><span class="cdn"></span><kbd>2</kbd><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#fff4d6" stroke-width="2" stroke-linecap="round"><path d="M6 3v12M12 5v14M18 3v12"/></g><g fill="#fff4d6"><path d="M3.5 13 6 18l2.5-5z"/><path d="M9.5 17 12 22l2.5-5z"/><path d="M15.5 13 18 18l2.5-5z"/></g></svg><span class="t">Hujan panah</span></button>
+      <button class="sk" id="sk-pagar" hidden><span class="cd"></span><span class="cdn"></span><kbd>3</kbd><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><g fill="#d9a05b" stroke="#5a3418" stroke-width="1.5"><path d="M4 7l2-3 2 3v14H4z"/><path d="M10 7l2-3 2 3v14h-4z"/><path d="M16 7l2-3 2 3v14h-4z"/><path d="M2 10h20v3H2zM2 16h20v3H2z"/></g></svg><span class="t">Perbaiki pagar</span></button>
     </div>
     <div class="ctl">
       <button class="tg hero" id="bHero" hidden data-open="sUp">Upgrade<span class="dot"></span></button>
@@ -203,7 +226,8 @@ kbd{font:800 13px Nunito,sans-serif;background:var(--cream);color:#3a1d06;border
   .sheet.on{transform:none}
   .sheet header{display:flex;align-items:center;gap:8px;padding:14px 16px 8px}
   .sheet header h2{font-size:28px;color:var(--gold);flex:1}
-  .sheet .body{overflow-y:auto;padding:4px 14px 18px;display:grid;gap:12px}
+  .sheet .body{overflow-y:auto;padding:4px 14px 18px;display:grid;gap:12px;scrollbar-width:none}
+  .sheet .body::-webkit-scrollbar{display:none}
   .lbl{font-weight:800;font-size:14px;color:var(--mute);margin:4px 0 -4px}
   .s{font-size:13px;color:var(--mute)}
   .tim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -240,6 +264,10 @@ kbd{font:800 13px Nunito,sans-serif;background:var(--cream);color:#3a1d06;border
   .portal::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,240,180,.16) 0 8deg,transparent 8deg 22deg);animation:spin 18s linear infinite}
   @keyframes spin{to{transform:rotate(1turn)}}
   .portal canvas{position:relative;width:120px;height:156px}
+  .infob{position:absolute;top:8px;right:8px;z-index:1;width:36px;height:36px;border-radius:50%;border:3px solid #3a1d06;background:linear-gradient(#ffdf70,#ec9f22);color:#3a1d06;font:400 22px 'Lilita One',sans-serif;box-shadow:0 3px 0 #3a1d06;animation:denyut2 1.6s ease-in-out infinite}
+  @keyframes denyut2{50%{transform:scale(1.1)}}
+  .daftar{position:absolute;inset:0;background:var(--deep);border-radius:22px 22px 0 0;display:flex;flex-direction:column;z-index:2;animation:naik .3s}
+  .daftar .hc .s{font-size:12px}
   .portal span{position:absolute;top:10px;left:12px;background:rgba(0,0,0,.45);border-radius:999px;padding:2px 10px;font-weight:800;font-size:12.5px;color:var(--gold)}
   .rates{display:grid;gap:6px}
   .rate{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13px;font-weight:800}
@@ -251,14 +279,17 @@ kbd{font:800 13px Nunito,sans-serif;background:var(--cream);color:#3a1d06;border
   <section class="sheet" id="sGacha" aria-label="Panggil pahlawan">
     <header><h2>Panggil</h2><span class="chip"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 6 8 15 1 6z" fill="#ff6b8a" stroke="#6a1022" stroke-width="1.6" stroke-linejoin="round"/></svg><b class="gem" id="gGem">0</b></span><button class="ib" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#fff4d6" stroke-width="3" stroke-linecap="round"/></svg></button></header>
     <div class="body">
-      <div class="portal"><span>Pahlawan Legenda</span><canvas id="feat1"></canvas><canvas id="feat2"></canvas></div>
+      <div class="portal"><span>Pahlawan Legenda</span><button class="infob" id="gInfo" aria-label="Lihat semua pahlawan yang bisa dipanggil">!</button><canvas id="feat1"></canvas><canvas id="feat2"></canvas></div>
       <div class="rates" id="rates"></div>
       <p class="s" id="pity" style="margin:0"></p>
       <div class="pull">
         <button class="big ruby" id="pull1">Panggil 1x<br><small>10 permata</small></button>
         <button class="big" id="pull10">Panggil 10x<br><small>90 permata · pasti Langka+</small></button>
       </div>
-      <p class="s" style="margin:0">Permata didapat setiap gelombang selesai (+2) dan setiap golem kalah (+10). Pahlawan yang sudah dimiliki menambah bintang (+20% damage per bintang, maksimal 5). Lewat dari itu, ditukar jadi emas.</p>
+    </div>
+    <div class="daftar" id="gDaftar" hidden>
+      <header><h2>Bisa dipanggil</h2><button class="ib" id="gDaftarX" aria-label="Tutup daftar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#fff4d6" stroke-width="3" stroke-linecap="round"/></svg></button></header>
+      <div class="body"><div class="koleksi" id="dgrid"></div></div>
     </div>
   </section>
 
@@ -583,17 +614,34 @@ function drawBg(bio) {
   if (P.becek) { c.fillStyle = 'rgba(70,95,110,.5)'; c.beginPath(); c.ellipse(90, H - 40, 26, 6, 0, 0, 7); c.ellipse(262, H - 18, 22, 5, 0, 0, 7); c.fill(); }
   return cn;
 }
-const bgOf = bio => bgC[bio] || (bgC[bio] = drawBg(bio));
-function drawFence(c, ratio, F = FENCE, bio = 'cerah') {
+const bgOf = bio => { const b = bgC[bio]; return b && b.width === cv.width && b.height === cv.height ? b : (bgC[bio] = drawBg(bio)); };
+/* tampilan pagar naik tingkat: Lv3 pita besi, Lv6 fondasi batu, Lv10 tembok batu bermahkota emas */
+const tingkatPagar = lv => lv >= 10 ? 3 : lv >= 6 ? 2 : lv >= 3 ? 1 : 0;
+function drawFence(c, ratio, F = FENCE, bio = 'cerah', lv = S.pagar) {
+  const tk = tingkatPagar(lv), basah = bio === 'hujan', salju = bio === 'salju';
   const hilang = ratio < .66 ? (ratio < .33 ? 3 : 2) : 1;
   c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(0, F + 30, W, 6);
-  for (let i = 0; i < 11; i++) {
-    const x = 10 + i * 34;
-    if (ratio < .95 && i % 4 === hilang) continue;
-    c.beginPath(); c.moveTo(x - 6, F + 32); c.lineTo(x - 6, F + 2); c.lineTo(x, F - 6); c.lineTo(x + 6, F + 2); c.lineTo(x + 6, F + 32); c.closePath(); ink(c, bio === 'hujan' ? '#8f6438' : '#b07c45');
-    if (bio === 'salju') { c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x - 7, F + 2); c.lineTo(x, F - 7); c.lineTo(x + 7, F + 2); c.closePath(); c.fill(); }
+  if (tk === 3) {
+    rr(c, -4, F - 4, W + 8, 38, 4, basah ? '#7f8478' : '#a29d8e');
+    c.strokeStyle = 'rgba(42,26,16,.45)'; c.lineWidth = 1.5;
+    for (let r = 0; r < 3; r++) { const y = F + 8 + r * 10; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); for (let x = (r % 2) * 14; x < W; x += 28) { c.beginPath(); c.moveTo(x, y - 10); c.lineTo(x, y); c.stroke(); } }
+    for (let i = 0; i < 12; i++) { const x = 2 + i * 32; if (ratio < .95 && i % 4 === hilang) { c.fillStyle = 'rgba(42,26,16,.5)'; c.fillRect(x + 4, F - 4, 12, 10); continue; } rr(c, x, F - 14, 20, 12, 2, basah ? '#8a8f84' : '#b8b2a2'); c.fillStyle = '#e8b84a'; c.fillRect(x + 1, F - 16, 18, 3); }
+    if (ratio < .66) { c.strokeStyle = O; c.lineWidth = 2; c.beginPath(); c.moveTo(90, F); c.lineTo(98, F + 12); c.lineTo(92, F + 22); c.moveTo(250, F + 2); c.lineTo(242, F + 16); c.stroke(); }
+    if (salju) { c.fillStyle = '#fff'; c.fillRect(0, F - 17, W, 4); }
+    return;
   }
-  rr(c, 0, F + 6, W, 7, 3, bio === 'hujan' ? '#7f5a30' : '#9a6a38'); rr(c, 0, F + 20, W, 7, 3, bio === 'hujan' ? '#7f5a30' : '#9a6a38');
+  if (tk >= 2) { rr(c, -4, F + 18, W + 8, 18, 4, basah ? '#7f8478' : '#a29d8e'); c.strokeStyle = 'rgba(42,26,16,.4)'; c.lineWidth = 1.4; for (let x = 0; x < W; x += 24) { c.beginPath(); c.moveTo(x, F + 18); c.lineTo(x, F + 36); c.stroke(); } }
+  const kayu = basah ? '#8f6438' : tk >= 1 ? '#a06a38' : '#b07c45', rel = basah ? '#7f5a30' : '#9a6a38';
+  for (let i = 0; i < 11; i++) {
+    const x = 10 + i * 34, tinggi = tk >= 1 ? 6 : 0;
+    if (ratio < .95 && i % 4 === hilang) continue;
+    c.beginPath(); c.moveTo(x - 6, F + 32); c.lineTo(x - 6, F + 2 - tinggi); c.lineTo(x, F - 6 - tinggi); c.lineTo(x + 6, F + 2 - tinggi); c.lineTo(x + 6, F + 32); c.closePath(); ink(c, kayu);
+    if (tk >= 1) { for (const y of [F + 3, F + 21]) { c.beginPath(); c.rect(x - 7.5, y, 15, 5); ink(c, '#9aa6ad'); c.fillStyle = '#4a5258'; c.beginPath(); c.arc(x, y + 2.5, 1.4, 0, 7); c.fill(); } }
+    if (tk >= 2) { c.beginPath(); c.moveTo(x - 3, F - 4 - tinggi); c.lineTo(x, F - 12 - tinggi); c.lineTo(x + 3, F - 4 - tinggi); c.closePath(); ink(c, '#cfd5dd'); }
+    if (salju) { c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x - 7, F + 2 - tinggi); c.lineTo(x, F - 7 - tinggi); c.lineTo(x + 7, F + 2 - tinggi); c.closePath(); c.fill(); }
+  }
+  rr(c, 0, F + 6, W, 7, 3, rel); rr(c, 0, F + 20 - (tk >= 2 ? 6 : 0), W, 7, 3, rel);
+  if (tk >= 1) { c.fillStyle = '#4a5258'; for (let x = 27; x < W; x += 34) { c.beginPath(); c.arc(x, F + 9.5, 1.8, 0, 7); c.fill(); } }
 }
 /* partikel cuaca, dihitung dari waktu supaya tidak perlu disimpan */
 const SEED = Array.from({ length: 90 }, (_, i) => [((i * 7919) % 1000) / 1000, ((i * 104729) % 1000) / 1000, ((i * 13) % 7) / 7]);
@@ -665,7 +713,7 @@ function cast(s, paksa) {
     G.flash = .25; G.shake = .3;
   } else if (s === 'hujan') {
     const d = 14 * timKuat();
-    for (let i = 0; i < 18; i++) { const e = G.en[Math.floor(Math.random() * G.en.length)]; G.rain.push({ x: e ? e.x + rnd(-15, 15) : rnd(50, 310), y: -30 - i * 26, d }); }
+    for (let i = 0; i < 18; i++) { const e = G.en[Math.floor(Math.random() * G.en.length)]; G.rain.push({ x: e ? e.x + rnd(-15, 15) : rnd(50, 310), y: (e ? Math.max(-20, e.y - 260) : -20) - i * 14, d }); }
   } else {
     const max = fenceMax(), tambah = Math.min(max - G.fence, max * .4); G.fence += tambah;
     for (let i = 0; i < 24; i++) G.pt.push({ x: Math.random() * W, y: FENCE + 2 + Math.random() * 28, vx: 0, vy: -rnd(40, 100), t: .8, c: '#9dff7a' });
@@ -766,7 +814,7 @@ function step(dt) {
   }
   G.pr = G.pr.filter(p => !p.done);
   for (const a of G.rain) {
-    a.y += 620 * dt;
+    a.y += 950 * dt;
     if (a.y > 0 && !a.done) for (const e of G.en) if (Math.abs(e.x - a.x) < e.r + 6 && Math.abs(e.y - e.r - a.y) < e.r + 8) { hit(e, a.d, false, '#d8f7ff'); a.done = true; break; }
     if (a.y > FENCE + 10) a.done = true;
   }
@@ -849,22 +897,81 @@ function drawKabut(c, t, bio) {
   kabutPita(c, W, -30, RANGE * .35, t, bio === 'cerah' ? 'busuk' : bio, 10, .85);
 }
 
-/* menu utama */
+/* menu utama: perkemahan di bawah Pohon Induk, waktu berjalan pagi -> siang -> sore -> malam */
+const hex2 = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const campur = (a, b, k) => { const x = hex2(a), y = hex2(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * k)).join(',')})`; };
+const WAKTU = [
+  [0, ['#f4a98a', '#ffd3a6', '#fff0c8']], [.22, ['#79cdbf', '#b9e6c4', '#f1f6cf']], [.45, ['#e9824e', '#f6ad68', '#ffdca0']],
+  [.6, ['#2a2f4a', '#5a4058', '#c0705a']], [.7, ['#0c1826', '#16263a', '#2a3c3c']], [.92, ['#0c1826', '#16263a', '#2a3c3c']], [1, ['#f4a98a', '#ffd3a6', '#fff0c8']],
+];
+function warnaWaktu(p) {
+  for (let i = 0; i < WAKTU.length - 1; i++) { const [a, ca] = WAKTU[i], [b, cb] = WAKTU[i + 1]; if (p >= a && p <= b) { const k = (p - a) / (b - a); return ca.map((x, j) => campur(x, cb[j], k)); } }
+  return WAKTU[0][1];
+}
+const malamOf = p => p < .5 ? 0 : p < .66 ? (p - .5) / .16 : p < .9 ? 1 : 1 - (p - .9) / .1;
+function awan(c, x, y, s, warna) { c.fillStyle = warna; for (const [dx, dy, r] of [[-22, 2, 14], [0, -6, 18], [22, 0, 14], [10, 6, 12], [-10, 7, 12]]) { c.beginPath(); c.arc(x + dx * s, y + dy * s, r * s, 0, 7); c.fill(); } }
+function tenda(c, x, y, s, malam, t) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  c.fillStyle = 'rgba(0,0,0,.2)'; c.beginPath(); c.ellipse(0, 2, 62, 9, 0, 0, 7); c.fill();
+  c.beginPath(); c.moveTo(-58, 0); c.lineTo(0, -74); c.lineTo(58, 0); c.closePath(); ink(c, '#e2a85a');
+  c.fillStyle = '#c9843e'; c.beginPath(); c.moveTo(0, -74); c.lineTo(58, 0); c.lineTo(22, 0); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(42,26,16,.35)'; c.lineWidth = 2; for (const k of [-.5, .5]) { c.beginPath(); c.moveTo(0, -74); c.lineTo(k * 116 * .5, 0); c.stroke(); }
+  c.beginPath(); c.moveTo(-16, 0); c.lineTo(0, -38); c.lineTo(16, 0); c.closePath(); ink(c, malam > .3 ? '#ffcf6a' : '#5a3418');
+  if (malam > .3) cahaya(c, 0, -14, 50, `rgba(255,200,100,${malam * .7})`);
+  c.strokeStyle = O; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -74); c.lineTo(0, -86); c.moveTo(-58, 0); c.lineTo(-72, 4); c.moveTo(58, 0); c.lineTo(72, 4); c.stroke();
+  c.fillStyle = '#d9412f'; c.beginPath(); c.moveTo(0, -86); c.lineTo(14 + Math.sin(t * 4) * 2, -82); c.lineTo(0, -78); c.fill();
+  c.restore();
+}
+function unggun(c, x, y, t, nyala) {
+  c.fillStyle = 'rgba(0,0,0,.2)'; c.beginPath(); c.ellipse(x, y + 4, 34, 8, 0, 0, 7); c.fill();
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; circ(c, x + Math.cos(a) * 26, y + Math.sin(a) * 7, 5, '#9a9d92'); }
+  for (const a of [-.45, .45]) { c.save(); c.translate(x, y - 2); c.rotate(a); rr(c, -26, -5, 52, 10, 5, '#7a4a25'); c.restore(); }
+  if (nyala > 0) {
+    c.save(); c.globalAlpha = nyala;
+    cahaya(c, x, y - 24, 150 + Math.sin(t * 7) * 6, 'rgba(255,160,60,.7)');
+    for (const [s, col] of [[1, '#ff6a1a'], [.72, '#ffb03a'], [.42, '#fff2a8']]) {
+      c.beginPath(); c.moveTo(x - 20 * s, y - 2);
+      c.quadraticCurveTo(x - 22 * s, y - 30 * s, x - 6 * s + Math.sin(t * 8) * 3, y - 64 * s - Math.sin(t * 11) * 5);
+      c.quadraticCurveTo(x + 4 * s, y - 40 * s, x + 6 * s, y - 52 * s + Math.cos(t * 9) * 4);
+      c.quadraticCurveTo(x + 22 * s, y - 28 * s, x + 20 * s, y - 2); c.closePath(); c.fillStyle = col; c.fill();
+    }
+    c.fillStyle = '#ffd26a'; for (let i = 0; i < 8; i++) { const q = (t * .7 + i / 8) % 1; c.globalAlpha = nyala * (1 - q); c.fillRect(x + Math.sin(i * 3 + t * 2) * 14 * q, y - 30 - q * 90, 2.5, 2.5); }
+    c.restore();
+  }
+  if (nyala < 1) { c.save(); c.globalAlpha = (1 - nyala) * .5; c.fillStyle = '#e8e4da'; for (let i = 0; i < 6; i++) { const q = (t * .25 + i / 6) % 1; c.beginPath(); c.arc(x + Math.sin(q * 6 + i) * 8, y - 10 - q * 90, 5 + q * 12, 0, 7); c.fill(); } c.restore(); }
+}
 function drawMenuScene(c, t, h) {
-  langit(c, W, h, ['#6fbfae', '#bfe3b8', '#ffe7a8']);
-  cahaya(c, 180, h * .3, 220, 'rgba(255,244,190,.9)');
-  bukit(c, W, h * .5, 16, '#9fd07a', 1.2, false); bukit(c, W, h * .56, 12, '#7cc35a', 3.1);
-  pohonInduk(c, 180, h * .6, Math.min(1, h / 760), t);
-  bukit(c, W, h * .66, 8, '#5fae4a', 5.2);
-  const R = rng(5);
-  for (let i = 0; i < 6; i++) { const left = i < 3; tree0(c, left ? 14 + i * 22 : W - 14 - (i - 3) * 22, h * .7 + (i % 3) * 18, 1 + R() * .3, R); }
-  c.fillStyle = '#4c9a3f'; c.fillRect(0, h * .78, W, h);
-  bukit(c, W, h - 70, 6, '#4f9e3f', 2.2);
-  for (let i = 0; i < 24; i++) { c.fillStyle = ['#fff6d8', '#ffd84a', '#ff9fb3'][i % 3]; c.beginPath(); c.arc(20 + R() * 320, h * .7 + R() * (h * .3 - 20), 2.2, 0, 7); c.fill(); }
-  const tim = S.tim.map((id, i) => ({ id, x: S.tim.length === 3 ? [100, 180, 260][i] : 180 + (i - (S.tim.length - 1) / 2) * 80 }));
-  tim.forEach((hh, i) => { c.save(); c.translate(hh.x, h - 26); c.scale(1.2, 1.2); drawHero(c, hh.id, t, (Math.sin(t * 1.3 + i * 2) + 1) / 2 > .93 ? 1 : 0, i * 2, S.hero[hh.id]?.lv || 1); c.restore(); });
-  for (const [k, x, d] of [['lendir', 28, 1], ['jamur', W - 30, -1]]) { c.save(); c.translate(x, h * .79 + Math.sin(t * 2 + x) * 2); c.scale(-d * .9, .9); drawMusuh(c, k, t, MUSUH[k].r, x); c.restore(); }
-  kunang(c, W, h, t, 18, '#fff2a0', h * .3);
+  const p = (t / 96 + .05) % 1, m = malamOf(p), [atas, tengah, bawah] = warnaWaktu(p);
+  const g = c.createLinearGradient(0, 0, 0, h * .55); g.addColorStop(0, atas); g.addColorStop(.6, tengah); g.addColorStop(1, bawah); c.fillStyle = g; c.fillRect(0, 0, W, h);
+  if (m > 0) { c.fillStyle = '#fff'; for (let i = 0; i < 60; i++) { const [a, b] = SEED[i]; c.globalAlpha = m * (.35 + .55 * Math.abs(Math.sin(t * 1.2 + i))); c.fillRect(a * W, b * h * .45, 1.7, 1.7); } c.globalAlpha = 1; }
+  const ps = p / .6, sx = 30 + ps * 300, sy = h * .36 - Math.sin(Math.PI * Math.min(1, ps)) * h * .26;
+  if (p < .62) { cahaya(c, sx, sy, 110, 'rgba(255,240,180,.8)'); c.fillStyle = '#fff3c0'; c.beginPath(); c.arc(sx, sy, 20, 0, 7); c.fill(); }
+  if (m > 0) { const pm = (p - .55) / .45, mx = 40 + pm * 280, my = h * .34 - Math.sin(Math.PI * pm) * h * .24; c.globalAlpha = m; cahaya(c, mx, my, 70, 'rgba(230,240,220,.6)'); c.fillStyle = '#eef0d8'; c.beginPath(); c.arc(mx, my, 17, 0, 7); c.fill(); c.fillStyle = 'rgba(200,205,180,.8)'; c.beginPath(); c.arc(mx - 5, my - 3, 4, 0, 7); c.arc(mx + 5, my + 4, 2.5, 0, 7); c.fill(); c.globalAlpha = 1; }
+  const tintAwan = campur('#ffffff', '#3a4452', m);
+  for (let i = 0; i < 5; i++) { const [a, b, r] = SEED[i + 60]; awan(c, ((a * (W + 160) + t * (6 + r * 6)) % (W + 160)) - 80, h * (.06 + b * .2), .7 + r * .6, tintAwan); }
+  /* perkemahan selalu tepat di atas tombol, judul di atas */
+  const fy = Math.max(h * .5, h - 205), gl = k => campur(k, '#14241e', m * .75);
+  bukit(c, W, fy - 100, 14, gl('#a6d47e'), 1.2, false);
+  bukit(c, W, fy - 72, 10, gl('#86c866'), 3.3);
+  pohonInduk(c, 236, fy - 46, Math.max(.5, Math.min(.8, (fy - 46 - 150) / 290)), t, -m * .6);
+  tenda(c, 84, fy - 34, .72, m, t);
+  bukit(c, W, fy - 36, 6, gl('#64b24c'), 5.2);
+  c.fillStyle = gl('#58a845'); c.fillRect(0, fy - 24, W, h);
+  const R = rng(9); c.fillStyle = gl('#4c9a3f'); for (let i = 0; i < 40; i++) { const x = R() * W, y = fy - 20 + R() * (h - fy + 20); c.beginPath(); c.moveTo(x - 3, y); c.lineTo(x, y - 6); c.lineTo(x + 3, y); c.fill(); }
+  for (let i = 0; i < 16; i++) { c.fillStyle = ['#fff6d8', '#ffd84a', '#ff9fb3'][i % 3]; c.globalAlpha = 1 - m * .6; c.beginPath(); c.arc(R() * W, fy - 16 + R() * (h - fy), 2.2, 0, 7); c.fill(); } c.globalAlpha = 1;
+  if (m > 0) { c.fillStyle = `rgba(6,14,26,${m * .42})`; c.fillRect(0, 0, W, h); }
+  const nyala = Math.min(1, Math.max(0, (m - .25) / .5)), fx = 180;
+  const pos = [[fx - 78, fy + 10], [fx + 78, fy + 10], [fx, fy - 34]];
+  const benda = S.tim.slice(0, 3).map((id, i) => ({ id, i, x: pos[i][0], y: pos[i][1] }));
+  benda.push({ api: true, y: fy });
+  benda.sort((a, b) => a.y - b.y).forEach(o => {
+    if (o.api) return unggun(c, fx, fy, t, nyala);
+    c.save(); c.translate(o.x, o.y); c.scale(1.05, 1.05); if (o.i === 1) c.scale(-1, 1); drawHero(c, o.id, t, (Math.sin(t * 1.1 + o.i * 2) + 1) / 2 > .94 ? 1 : 0, o.i * 2, S.hero[o.id]?.lv || 1); c.restore();
+  });
+  if (nyala > 0) cahaya(c, fx, fy - 10, 120, `rgba(255,170,80,${nyala * .25})`);
+  if (m > .2) kunang(c, W, fy + 40, t, 16, `rgba(255,240,150,${m})`, fy * .4);
+  else { c.strokeStyle = O; c.lineWidth = 1.8; for (let k = 0; k < 3; k++) { const x = (t * 22 + k * 110) % (W + 60) - 30, y = h * (.12 + k * .03) + Math.sin(t * 2 + k) * 4, f = Math.sin(t * 9 + k) * 3; c.beginPath(); c.moveTo(x - 6, y - 2); c.quadraticCurveTo(x - 3, y - 5 - f, x, y); c.quadraticCurveTo(x + 3, y - 5 - f, x + 6, y - 2); c.stroke(); } }
+  const v = c.createLinearGradient(0, fy + 30, 0, h); v.addColorStop(0, 'rgba(10,30,16,0)'); v.addColorStop(1, 'rgba(10,30,16,.55)'); c.fillStyle = v; c.fillRect(0, fy + 30, W, h);
 }
 function tree0(c, x, y, s, R) { pohon(c, x, y, s, BIOMA.cerah, R); }
 
@@ -931,14 +1038,18 @@ function drawTim(c, t, heroes, bio) {
     c.fillStyle = rank(lv) ? '#ffd23a' : '#fff4d6'; c.fillText(s, h.x, h.y + 20);
   });
 }
+/* setiap frame: reset semua pengaturan & bersihkan layar penuh, supaya tidak ada jejak gambar */
+function bersih(c) {
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none'; c.shadowBlur = 0; c.setLineDash([]);
+  c.clearRect(0, 0, cv.width, cv.height);
+}
 function drawLatar(c, bioLama, bio, mix) {
-  c.setTransform(1, 0, 0, 1, 0, 0);
-  c.drawImage(bgOf(bioLama), 0, 0);
-  if (mix < 1 && bio !== bioLama) { c.globalAlpha = mix; c.drawImage(bgOf(bio), 0, 0); c.globalAlpha = 1; }
-  else if (bio !== bioLama) c.drawImage(bgOf(bio), 0, 0);
+  bersih(c);
+  c.drawImage(bgOf(bioLama), 0, 0, cv.width, cv.height);
+  if (bio !== bioLama) { c.globalAlpha = Math.min(1, mix); c.drawImage(bgOf(bio), 0, 0, cv.width, cv.height); c.globalAlpha = 1; }
   c.setTransform(scale, 0, 0, scale, 0, 0);
 }
-function drawMenu(c, t) { c.setTransform(scale, 0, 0, scale, 0, 0); drawMenuScene(c, t, H); }
+function drawMenu(c, t) { bersih(c); c.setTransform(scale, 0, 0, scale, 0, 0); drawMenuScene(c, t, H); }
 function drawProj(c, p) {
   const s = 1 + p.rk * .15;
   c.save(); c.translate(p.x, p.y); c.scale(s, s);
@@ -1028,7 +1139,8 @@ function mode(m) { app.classList.toggle('main', m === 'main'); if (m === 'menu')
 function menuText() {
   $('mBest').textContent = S.best; $('mGold').textContent = fmt(S.gold);
   $('cBest').hidden = S.best <= 1; $('cGold').hidden = !S.gold;
-  $('bMain').textContent = S.wave > 1 ? `Lanjutkan gelombang ${S.wave}` : 'Main';
+  $('bMainT').textContent = S.wave > 1 ? 'Lanjutkan' : 'Main';
+  $('bMainS').hidden = S.wave <= 1; $('bMainS').textContent = `Gelombang ${S.wave}`;
   terapkanAjar();
   if (!G && S.ajar.panggil && !S.ajar.menu && Object.keys(S.hero).length > 1) setTimeout(() => !G && ajari('menu', [
     { el: () => $('mGacha'), teks: 'Selamat datang kembali! Mulai sekarang Panggil juga ada di menu utama.' },
@@ -1222,7 +1334,7 @@ function hud() {
   if (key === lastHud) return; lastHud = key;
   $('hWave').textContent = G ? G.wave : S.wave; $('hGold').textContent = fmt(S.gold); $('sGold').textContent = fmt(S.gold); $('gGem').textContent = fmt(S.gems);
   $('hFenceT').textContent = `${fmt(f)}/${fmt(max)}`; $('hFence').style.width = (f / max * 100) + '%';
-  for (const s in SK) { const b = $('sk-' + s), left = G ? G.sk[s] : 0; b.querySelector('.cd').style.setProperty('--p', (left / SK[s] * 100) + '%'); b.disabled = !G || G.over || left > 0; }
+  for (const s in SK) { const b = $('sk-' + s), left = G ? G.sk[s] : 0; b.querySelector('.cd').style.setProperty('--p', (left / SK[s] * 100) + '%'); b.querySelector('.cdn').textContent = left > 0 ? Math.ceil(left) : ''; b.disabled = !G || G.over || left > 0; }
   const ids = G ? S.tim : Object.keys(S.hero);
   const bisa = S.gold >= costOf('pagar') || ids.some(id => S.gold >= costOf(id));
   $('bHero').classList.toggle('ada', bisa); $('mHero').classList.toggle('ada', bisa); $('mGacha').classList.toggle('ada', S.gems >= 10);
@@ -1242,7 +1354,7 @@ function gambarHero(cnv, id, kunci = false, t = 0, lv = 1, bio = 'cerah', zoom =
   if (kunci) { c.filter = 'brightness(0)'; c.globalAlpha = .45; }
   drawHero(c, id, t, 0, 0, lv, bio);
 }
-function gambarPagar(cnv) { const u = ukur(cnv); if (!u) return; const [c, w, h] = u; c.translate(w / 2 - 36 * w / 72, h / 2 - 30); c.scale(w / 72, w / 72); c.translate(-150, 0); drawFence(c, 1, 28); }
+function gambarPagar(cnv) { const u = ukur(cnv); if (!u) return; const [c, w, h] = u; const k = w / 80; c.scale(k, k); c.translate(-140, h / k / 2 - 14); drawFence(c, 1, 0); }
 
 /* ---------- pahlawan ---------- */
 const bintang = n => `<span class="stars" aria-label="${n} bintang">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
@@ -1256,7 +1368,8 @@ function kartuUp(id) {
     <button class="big" data-naik="${id}">Naik level · ${fmt(costOf(id))} emas</button></div>`;
 }
 function kartuPagar() {
-  return `<div class="uc"><canvas data-pagar="1"></canvas><h3>Pagar kayu <span class="s">Level ${S.pagar}</span></h3><span class="s">Ketahanan ${fmt(fenceMax())}</span><span class="nx">+60 ketahanan per level</span><button class="big" data-naik="pagar">Naikkan · ${fmt(costOf('pagar'))} emas</button></div>`;
+  const nx = S.pagar < 3 ? 'Pita besi di Lv 3' : S.pagar < 6 ? 'Fondasi batu di Lv 6' : S.pagar < 10 ? 'Tembok batu di Lv 10' : 'Tampilan tertinggi';
+  return `<div class="uc"><canvas data-pagar="1"></canvas><h3>${['Pagar kayu', 'Pagar besi', 'Pagar batu', 'Tembok batu'][tingkatPagar(S.pagar)]} <span class="s">Level ${S.pagar}</span></h3><span class="s">Ketahanan ${fmt(fenceMax())} · +60 per level</span><span class="nx">${nx}</span><button class="big" data-naik="pagar">Naikkan · ${fmt(costOf('pagar'))} emas</button></div>`;
 }
 function renderHero() {
   let h;
@@ -1271,9 +1384,9 @@ function renderHero() {
       if (!id) return `<div class="slot"><span class="s">Slot kosong</span><small>${S.ajar.panggil ? 'Pasang dari koleksi' : 'Pahlawan baru lewat Panggil'}</small></div>`;
       const r = ROSTER[id];
       return `<button class="slot isi" data-lepas="${id}" style="--tc:${TIER[r.t].warna}" aria-label="Lepas ${r.nama} dari tim"><canvas data-h="${id}" data-lv="${S.hero[id].lv}"></canvas>${r.nama}<small>Lv ${S.hero[id].lv}</small></button>`;
-    }).join('')}</div>${kartuPagar()}<p class="lbl">Koleksi</p><div class="koleksi">${urut.map(id => {
+    }).join('')}</div><p class="lbl">Koleksi</p><div class="koleksi">${urut.map(id => {
       const r = ROSTER[id], m = S.hero[id], tc = TIER[r.t].warna;
-      if (!m) return `<div class="hc kunci" style="--tc:${tc}"><canvas data-h="${id}" data-k="1"></canvas><h3>${S.ajar.panggil ? r.nama : '???'}</h3><span class="tb">${TIER[r.t].nama}</span><span class="s">Belum dimiliki</span></div>`;
+      if (!m) return `<div class="hc kunci" style="--tc:${tc}"><canvas data-h="${id}" data-k="1"></canvas><h3>???</h3><span class="tb">${TIER[r.t].nama}</span><span class="s">Belum dimiliki</span></div>`;
       const diTim = S.tim.includes(id);
       return `<div class="hc" style="--tc:${tc}"><canvas data-h="${id}" data-lv="${m.lv}"></canvas><h3>${r.nama}</h3><span class="tb">${TIER[r.t].nama}</span>${bintang(m.b)}
         <span class="s">Lv ${m.lv} · damage ${fmt(dmgOf(id))}</span><span class="s">${r.ket}</span>
@@ -1308,10 +1421,18 @@ $('sUp').addEventListener('click', ev => {
 
 /* ---------- panggil (gacha) ---------- */
 function renderGacha() {
+  $('gDaftar').hidden = true;
   $('rates').innerHTML = TIER.map(t => `<div class="rate" style="--tc:${t.warna}"><span>${t.nama}</span><span class="bar"><i style="width:${t.rate * 100}%"></i></span><b>${Math.round(t.rate * 100)}%</b></div>`).join('');
   $('pity').textContent = `Legenda pasti muncul paling lambat dalam ${50 - S.pity} panggilan lagi.`;
   lastHud = ''; hud(); fitur(0);
 }
+$('gInfo').addEventListener('click', () => {
+  const urut = [...IDS].sort((a, b) => ROSTER[b].t - ROSTER[a].t);
+  $('dgrid').innerHTML = urut.map(id => { const r = ROSTER[id]; return `<div class="hc" style="--tc:${TIER[r.t].warna}"><canvas data-h="${id}"></canvas><h3>${r.nama}</h3><span class="tb">${TIER[r.t].nama}</span><span class="s">${r.ket}</span></div>`; }).join('');
+  $('gDaftar').hidden = false;
+  requestAnimationFrame(() => $('dgrid').querySelectorAll('canvas').forEach(c => gambarHero(c, c.dataset.h)));
+});
+$('gDaftarX').addEventListener('click', () => { $('gDaftar').hidden = true; });
 function fitur(t) { gambarHero($('feat1'), 'naga', false, t, 15); gambarHero($('feat2'), 'petir', false, t + 1, 15); }
 function acak() {
   S.pity++;
