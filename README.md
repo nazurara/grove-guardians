@@ -36,7 +36,3 @@ Di jantung hutan berdiri Pohon Induk, sumber cahaya seluruh Grove. Suatu malam K
 ## Dibuat dengan
 
 HTML, CSS, dan JavaScript murni dalam satu file, digambar dengan Canvas 2D. Tanpa library dan tanpa build.
-
-## Menjalankan di komputer
-
-Buka `index.html` langsung di browser, atau pakai Live Server di VS Code.
